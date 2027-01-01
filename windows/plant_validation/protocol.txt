@@ -1,0 +1,5 @@
+Two-stage EVA-02 study. All images are drawn from the iNat21 validation set in its public mirror.
+Stage 1 used first-shard development (64) and test (256). Original vs horizontal mirror probability mean tied on dev Top-1, hence original. Do not change these reported results.
+Stage 2 excludes all 320 species above. Select 512 previously unseen species, one validated sample per species, from shard 1 (zero-based). Sample proportionally by taxonomic class with seed 20270102. No replacements by model output.
+Stage 2 comparison of original vs multiview on original dev only: keep native central crop, augment only for confidence < 0.90. Consider (a) fitted full square resize, (b) 85% centered square, (c) both, each equally weighted in probability space with the original. Rank by dev top1 count then top5 count then lower mean NLL. Further ties favor fewer views then listed order. Freeze choice before held-out stage 2 scoring. Report both baseline and locked on stage 2.
+Scores retain all 10,000 classes. Flag non-plants or score below 0.35 separately.
